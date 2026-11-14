@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
   <img src="https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
   <img src="https://img.shields.io/badge/privacy-100%25_in_browser-12804a?style=flat-square" alt="Privacy: runs 100% in the browser" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-5f5d7a?style=flat-square" alt="MIT license" /></a>
 </p>
 
 <p align="center">
@@ -180,6 +181,10 @@ src/
 ├── pages/             Home, Analyze, Builder, Report, Dashboard, Method (how scoring works)
 └── components/        Layout, ResumePreview, ScoreRing, ThemeToggle
 ```
+
+## 📄 License
+
+[MIT](./LICENSE). Use it, fork it, learn from it.
 
 ---
 
