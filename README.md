@@ -1,26 +1,29 @@
 <a href="https://resume-analyzer.resumeiq.workers.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/banner-dark.svg" />
-    <img src="./docs/banner-light.svg" alt="ResumeIQ. Build, check and level up your resume. Explainable score, ATS checks, job matching and a learning roadmap, all in your browser." width="100%" />
+    <img src="./docs/banner-light.svg" alt="ResumeIQ. A better resume, a better chance. Make a clean resume, or check the one you have. Free, no sign-up, works on phone, file never uploaded." width="100%" />
   </picture>
 </a>
 
 <p align="center">
-  <a href="https://resume-analyzer.resumeiq.workers.dev"><img src="https://img.shields.io/badge/Live_demo-resumeiq.workers.dev-6d4dff?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live demo" /></a>
+  <a href="https://resume-analyzer.resumeiq.workers.dev"><img src="https://img.shields.io/badge/Open_the_app-resumeiq.workers.dev-0f6b4f?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Open the app" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
-  <img src="https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
-  <img src="https://img.shields.io/badge/privacy-100%25_in_browser-12804a?style=flat-square" alt="Privacy: runs 100% in the browser" />
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-5f5d7a?style=flat-square" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/React-19-0f6b4f?style=flat-square&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-0f6b4f?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-8-0f6b4f?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Cloudflare-Workers-0f6b4f?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
+  <img src="https://img.shields.io/badge/privacy-100%25_in_browser-e0961f?style=flat-square" alt="Privacy: runs 100% in the browser" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-5b6170?style=flat-square" alt="MIT license" /></a>
 </p>
 
+<h3 align="center">A free resume maker and checker, made for students, freshers and first-time job seekers.</h3>
+
 <p align="center">
-  <b>Upload a resume, pick a target role, and see exactly why it scores what it does.</b><br/>
-  Or build one from scratch and score it in one click. No sign-up, no server, no upload.
+  Make a clean resume in minutes, or check the one you already have.<br/>
+  You get a score out of 100 and a short list of things to fix, in simple words.<br/>
+  <b>No sign-up. No payment. Your file never leaves your device.</b>
 </p>
 
 <br/>
@@ -28,51 +31,41 @@
 <a href="https://resume-analyzer.resumeiq.workers.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/report-dark.webp" />
-    <img src="./docs/screenshots/report-light.webp" alt="An analysis report: resume score 89 out of 100, ATS compatibility 94%, job match 50%, a score breakdown by category and the eight ATS checks." width="100%" />
+    <img src="./docs/screenshots/report-light.webp" alt="A ResumeIQ result: score 89 out of 100 with the verdict 'Your resume is in good shape', 94% easy for computers to read, 50% match with the job, and a list of what to fix first." width="100%" />
   </picture>
 </a>
 
-## ✨ Features
+## ✨ What it does
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4>📊 Explainable resume score</h4>
-      A score out of 100 across six weighted categories. Every point links back to a check you can read, so you know what to fix.
+      <h4>📄 Check your resume</h4>
+      Upload a PDF, Word or text file. You get a score out of 100 and a plain-language verdict, with the most useful fixes first.
     </td>
     <td width="50%" valign="top">
-      <h4>🤖 ATS compatibility</h4>
-      Eight checks that applicant tracking systems care about: machine-readable text, file format, section headings, contact details, keyword coverage, special characters, layout and length.
+      <h4>✍️ Make a new resume</h4>
+      Fill in a simple form and watch your resume appear beside it. Pick a Classic or Modern style and download it as a PDF.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <h4>🎯 Job matching</h4>
-      Pick one of 8 role profiles or paste a real job description. See matched and missing skills from a taxonomy of 80+ skills.
+      <h4>🤖 Easy for computers to read</h4>
+      Many companies use software (an ATS) to read resumes first. Eight checks make sure yours gets through.
     </td>
     <td valign="top">
-      <h4>✍️ Stronger bullet points</h4>
-      Prioritised improvement tips and suggested rewrites for weak, vague bullet points.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h4>🗺️ Career roadmap</h4>
-      A week-by-week learning plan for your skill gaps, with progress saved as you tick items off.
-    </td>
-    <td valign="top">
-      <h4>🧱 Resume Builder</h4>
-      Fill in the sections, watch a live preview in a Classic or Modern template, download a PDF, and score it in one click.
+      <h4>🎯 Match with the job</h4>
+      Pick one of 8 jobs or paste a real job post. See the skills you have and the ones you're missing.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <h4>📁 Dashboard</h4>
-      Every report you run is kept in this browser, with averages and your best score. Save any report as a PDF.
+      <h4>💬 Write stronger points</h4>
+      Weak lines like "worked on" or "responsible for" are spotted and rewritten into stronger, result-focused sentences.
     </td>
     <td valign="top">
-      <h4>🌗 Light and dark themes</h4>
-      Follows your system setting, with a toggle that remembers your choice.
+      <h4>🗺️ A plan to learn</h4>
+      A week-by-week plan for the missing skills. Tick items off and your progress is saved.
     </td>
   </tr>
 </table>
@@ -84,62 +77,102 @@
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/home-dark.webp" />
-        <img src="./docs/screenshots/home-light.webp" alt="ResumeIQ home page: 'Build, check and level up your resume', with an example report card." width="100%" />
+        <img src="./docs/screenshots/home-light.webp" alt="ResumeIQ home page: 'A better resume. A better chance.' with buttons to check or make a resume, a photo and an example result card." width="100%" />
       </picture>
-      <p align="center"><sub><b>Home</b></sub></p>
+      <p align="center"><sub><b>Home</b>: two clear choices, check or make</sub></p>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/builder-dark.webp" />
-        <img src="./docs/screenshots/builder-light.webp" alt="Resume Builder: a form on the left and a live resume preview on the right." width="100%" />
+        <img src="./docs/screenshots/builder-light.webp" alt="Resume maker: a form on the left and a live preview of a Modern-style resume on the right." width="100%" />
       </picture>
-      <p align="center"><sub><b>Resume Builder</b> with live preview</sub></p>
+      <p align="center"><sub><b>Make resume</b>: form on the left, live preview on the right</sub></p>
     </td>
   </tr>
 </table>
 
-<sub>Screenshots follow your GitHub theme. The resumes shown are fictional samples built into the app.</sub>
+### 📱 Made for phones
 
-## 🧮 How scoring works
+Most people look for jobs on their phone, so every page is designed for small screens first: large text, big tap targets and short, simple steps.
 
-ResumeIQ uses transparent rules, not a black box. The same resume always gets the same score, and the report shows every check behind it.
+<table>
+  <tr>
+    <td width="25%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/mobile-home-dark.webp" />
+        <img src="./docs/screenshots/mobile-home-light.webp" alt="ResumeIQ home page on a phone." width="100%" />
+      </picture>
+      <sub><b>Home</b></sub>
+    </td>
+    <td width="25%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/mobile-report-dark.webp" />
+        <img src="./docs/screenshots/mobile-report-light.webp" alt="A ResumeIQ result on a phone." width="100%" />
+      </picture>
+      <sub><b>Your result</b></sub>
+    </td>
+    <td width="50%" valign="middle">
+      <ul>
+        <li>🔒 <b>Private</b>: your file is read on your device and never uploaded</li>
+        <li>💸 <b>Free</b>: no account, no payment, no ads</li>
+        <li>🗣️ <b>Simple words</b>: "Important", "Helpful", "Optional" instead of jargon</li>
+        <li>🌗 <b>Light and dark</b>: follows your phone's setting</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-| Category | Weight | What it looks at |
+<sub>Screenshots follow your GitHub theme. The people and resumes shown in the app are fictional samples. Photos are from <a href="https://unsplash.com">Unsplash</a>.</sub>
+
+## 🎨 Design
+
+| | |
+| --- | --- |
+| **Look** | Warm paper background, deep green for actions, saffron for highlights |
+| **Fonts** | [Fraunces](https://fonts.google.com/specimen/Fraunces) for headings, [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) for everything else, 17px base size |
+| **Words** | Plain English throughout. Technical details stay one tap away under "See full details" |
+| **Access** | Keyboard focus styles, 44px+ tap targets, reduced-motion support, readable contrast in both themes |
+
+## 🧮 How the score works
+
+Clear rules, not a black box. The same resume always gets the same score, and the report shows every check behind it.
+
+| Part | Points | What it looks at |
 | --- | ---: | --- |
-| Skills relevance | **30** | Skills matched to the target role, 8+ technical skills, a dedicated Skills section |
-| Projects | **20** | A Projects section, 2+ projects, technologies named, GitHub or demo links, a measurable result |
-| Education | **15** | An Education section, degree, CGPA or percentage, graduation years |
-| Experience | **15** | An Experience or Internship section, action-verb bullets, measurable impact |
-| Resume structure | **10** | Email, phone, LinkedIn or GitHub, standard headings, 250–900 words |
-| Achievements & certifications | **10** | Certifications or courses; awards, hackathons, rankings or leadership |
+| Skills | **30** | Skills that match the job, 8+ technical skills, a clear Skills section |
+| Projects | **20** | 2+ projects, tools named, GitHub or demo links, results with numbers |
+| Education | **15** | Degree, college, years, CGPA or percentage |
+| Experience | **15** | Internships or jobs, action-word bullet points, measurable results |
+| Layout | **10** | Email, phone, LinkedIn or GitHub, standard headings, 250–900 words |
+| Certificates & awards | **10** | Courses and certificates; awards, hackathons, ranks or leadership |
 
-**Job match** = matched skills ÷ required skills × 100.
-**ATS compatibility** = share of the 8 ATS checks passed.
+**Match with the job** = skills you have ÷ skills the job needs × 100.
+**Easy for computers to read** = share of the 8 ATS checks passed (a warning counts half).
 
-Target roles: Frontend · Backend · Full Stack · Python · Data Analyst · ML Engineer / Data Scientist · DevOps / Cloud · Android.
+Jobs: Frontend · Backend · Full Stack · Python · Data Analyst · ML Engineer / Data Scientist · DevOps / Cloud · Android.
 
-> Scores are an explainable estimate to help you improve a resume, not a prediction of hiring outcomes.
+> The score is a helpful guide to improve a resume. It is not an official company score and can't promise a job.
 
 ## 🔒 Privacy
 
-- Your resume is parsed **in your browser** with pdf.js and mammoth. The file is never uploaded.
-- Only the reports (scores and findings) are kept, in your browser's `localStorage`. Clear them any time from the Dashboard.
-- Uploads are checked for extension, size (5 MB max) and real file signature before parsing.
+- Your resume is read **in your browser** with pdf.js and mammoth. The file is never uploaded.
+- Only the results (scores and tips) are saved, in your browser's `localStorage`. Delete them any time from **My reports**.
+- Files are checked for type, size (5 MB max) and real file signature before reading.
 - No accounts, no analytics, no API keys.
 
 ## 🛠️ Tech stack
 
 | Layer | Tools |
 | --- | --- |
-| UI | React 19, React Router 7, lucide-react icons, hand-written CSS with light/dark tokens |
+| UI | React 19, React Router 7, lucide-react icons, hand-written CSS with light and dark design tokens |
 | Language | TypeScript (strict) |
-| Parsing | pdfjs-dist (PDF), mammoth (DOCX), plain text |
+| Reading files | pdfjs-dist (PDF), mammoth (DOCX), plain text |
 | Build | Vite 8, oxlint |
-| Hosting | Cloudflare Workers static assets with SPA routing |
+| Hosting | Cloudflare Workers static assets with single-page-app routing |
 
-## 🚀 Run locally
+## 🚀 Run it locally
 
-Requires Node.js 20.19+ or 22.12+ (Vite 8).
+Needs Node.js 20.19+ or 22.12+.
 
 ```bash
 git clone https://github.com/digvijay165/resumeiq.git
@@ -148,7 +181,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Use **No resume handy? Use a sample** on the Analyze page to see a full report without uploading anything.
+Open http://localhost:5173. On the **Check resume** page, choose **No resume? Try a sample** to see a full result without uploading anything.
 
 | Script | What it does |
 | --- | --- |
@@ -159,7 +192,7 @@ Open http://localhost:5173. Use **No resume handy? Use a sample** on the Analyze
 
 ## ☁️ Deploy
 
-`dist/` is a plain static site, so any static host works. This repo deploys to Cloudflare Workers (static assets with single-page-app routing, configured in `wrangler.jsonc`):
+`dist/` is a plain static site, so any static host works. This repo deploys to Cloudflare Workers (static assets with single-page-app routing, set up in `wrangler.jsonc`):
 
 ```bash
 npm run build
@@ -171,14 +204,16 @@ npx wrangler deploy
 ```
 src/
 ├── lib/
-│   ├── parse.ts       file validation and PDF / DOCX text extraction
-│   ├── skills.ts      skill taxonomy (80+ skills) and matching
-│   ├── roles.ts       the 8 role profiles
-│   ├── analyze.ts     sections, scoring, ATS checks, matching, tips, rewrites, roadmap
-│   ├── builder.ts     Resume Builder data model, plain-text export, draft storage
-│   ├── storage.ts     saved reports and roadmap progress
-│   └── sample.ts      the fictional sample resume
-├── pages/             Home, Analyze, Builder, Report, Dashboard, Method (how scoring works)
+│   ├── parse.ts       file checks and PDF / DOCX text extraction
+│   ├── skills.ts      skill list (80+ skills) and matching
+│   ├── roles.ts       the 8 job profiles
+│   ├── analyze.ts     sections, scoring, ATS checks, matching, tips, rewrites, learning plan
+│   ├── score.ts       score tones and the plain-language verdict
+│   ├── builder.ts     resume maker data, plain-text export, draft saving
+│   ├── storage.ts     saved reports and learning-plan progress
+│   ├── images.ts      photos used on the site
+│   └── sample.ts      the made-up sample resume
+├── pages/             Home, Analyze (check), Builder (make), Report, Dashboard (my reports), Method
 └── components/        Layout, ResumePreview, ScoreRing, ThemeToggle
 ```
 
@@ -191,5 +226,5 @@ src/
 <p align="center">
   Built by <a href="https://github.com/digvijay165">Digvijay Singh</a> ·
   <a href="https://digvijay165.github.io/portfolio/">Portfolio</a> ·
-  <a href="https://resume-analyzer.resumeiq.workers.dev">Try ResumeIQ</a>
+  <a href="https://resume-analyzer.resumeiq.workers.dev">Open ResumeIQ</a>
 </p>
