@@ -1,27 +1,29 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { ROLES } from "../lib/roles";
 import { SKILL_BY_ID } from "../lib/skills";
 
 const WEIGHTS = [
-  ["Skills relevance", 30, "Match with the target role's required skills, number of technical skills, and a dedicated Skills section."],
-  ["Projects", 20, "A Projects section, two or more projects, technologies named, GitHub or demo links, measurable results."],
-  ["Education", 15, "An Education section, degree, CGPA or percentage, and years."],
-  ["Experience", 15, "An Experience or Internship section, action-verb bullet points, measurable impact."],
-  ["Resume structure", 10, "Email, phone, LinkedIn or GitHub, standard headings, and a 250–900 word length."],
-  ["Achievements & certifications", 10, "Certifications or courses; awards, hackathons, rankings or leadership."],
+  ["Skills", 30, "Do you have the skills the job needs? Do you have a clear Skills section?"],
+  ["Projects", 20, "Two or more projects, the tools you used, a GitHub or demo link, and results with numbers."],
+  ["Education", 15, "Your degree, college, years, and your CGPA or percentage."],
+  ["Experience", 15, "Internships or jobs, with points that start with an action word and show results."],
+  ["Layout", 10, "Email, phone, LinkedIn or GitHub, clear section names, and a length of 250–900 words."],
+  ["Certificates & awards", 10, "Courses and certificates, plus awards, hackathons, ranks or leadership roles."],
 ] as const;
 
 export default function Method() {
   return (
     <div className="container page narrow">
-      <h1 className="page-title">How scoring works</h1>
-      <p className="page-sub">Every point in a ResumeIQ report comes from a check you can see. Nothing is a black box.</p>
+      <p className="eyebrow">Help</p>
+      <h1 className="page-title">How the score works</h1>
+      <p className="page-sub">Every point in your score comes from a simple check you can see. Nothing is hidden.</p>
 
       <section className="card block">
         <h2 className="block-title">Resume score (out of 100)</h2>
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Category</th><th>Weight</th><th>What is checked</th></tr></thead>
+            <thead><tr><th>Part</th><th>Points</th><th>What we check</th></tr></thead>
             <tbody>
               {WEIGHTS.map(([name, w, what]) => (
                 <tr key={name}><td><strong>{name}</strong></td><td>{w}</td><td className="muted">{what}</td></tr>
@@ -34,17 +36,17 @@ export default function Method() {
 
       <section className="card block">
         <h2 className="block-title">Job match</h2>
-        <p className="formula">Match = matched required skills ÷ total required skills × 100</p>
-        <p className="muted">For example, if a role needs 5 skills and 3 are on your resume, the match is 60%. When you paste a job description, the required skills are the ones ResumeIQ recognises in that text.</p>
+        <p className="formula" style={{ marginTop: 0, marginBottom: 14 }}>Match = skills you have ÷ skills the job needs × 100</p>
+        <p className="muted">Example: if a job needs 5 skills and your resume shows 3 of them, your match is 60%. If you paste a job post, we use the skills we find in that post.</p>
       </section>
 
       <section className="card block">
-        <h2 className="block-title">ATS compatibility</h2>
-        <p className="muted">Eight checks: readable text, file format, standard headings, contact details, keyword coverage, icons and special characters, layout, and length. A pass counts fully, a warning counts half. It is an estimate, not a guarantee for any particular employer.</p>
+        <h2 className="block-title">Easy for computers to read (ATS)</h2>
+        <p className="muted">Many companies use software called an ATS (Applicant Tracking System) to read resumes. We run 8 checks: can the text be read, file type, section names, contact details, keywords, special symbols, layout and length. A pass counts fully, a warning counts half. This is a guide, not a promise for any one company.</p>
       </section>
 
       <section className="card block">
-        <h2 className="block-title">Role profiles</h2>
+        <h2 className="block-title">Jobs and the skills they need</h2>
         <div className="role-table">
           {ROLES.map((r) => (
             <div key={r.id} className="role-row">
@@ -56,11 +58,11 @@ export default function Method() {
       </section>
 
       <section className="card block">
-        <h2 className="block-title">Privacy</h2>
-        <p className="muted">Your file is read with in-browser PDF and DOCX parsers. The resume text is never uploaded or stored. Only the resulting report is saved in this browser's local storage, and you can delete it any time from the dashboard.</p>
+        <h2 className="block-title">Your privacy</h2>
+        <p className="muted">Your file is read inside your own browser. The text of your resume is never uploaded or stored anywhere else. Only the result is saved on your device, and you can delete it any time from My reports.</p>
       </section>
 
-      <div className="center"><Link to="/analyze" className="btn btn-primary btn-lg">Analyze a resume</Link></div>
+      <div className="center"><Link to="/analyze" className="btn btn-primary btn-lg">Check my resume <ArrowRight size={18} /></Link></div>
     </div>
   );
 }

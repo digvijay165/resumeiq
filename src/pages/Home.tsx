@@ -1,108 +1,136 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, BadgeCheck, Briefcase, CheckCircle2, FileUp, Gauge, Lightbulb, Lock, Map, PenLine, ScanSearch, Sparkles, Target,
+  AlertCircle, ArrowRight, BadgeCheck, CheckCircle2, Download, Gauge, IndianRupee, Lightbulb, Lock, Map, Plus,
+  Smartphone, Sparkles, Target, Timer,
 } from "lucide-react";
 import ScoreRing from "../components/ScoreRing";
-import { SKILLS } from "../lib/skills";
-import { ROLES } from "../lib/roles";
+import { IMAGES } from "../lib/images";
 
 const FEATURES = [
-  { icon: PenLine, title: "Resume builder", text: "Fill a guided form and get a clean, ATS-friendly resume with live preview." },
-  { icon: FileUp, title: "PDF & DOCX upload", text: "Drop in an existing resume. Text is extracted right in your browser." },
-  { icon: Gauge, title: "Score out of 100", text: "Six weighted categories, every point traced to a specific check." },
-  { icon: BadgeCheck, title: "ATS compatibility", text: "Readable text, headings, contact details, keywords and layout." },
-  { icon: Target, title: "Job matching", text: "Compare against role profiles or paste any job description." },
-  { icon: ScanSearch, title: "Skill detection", text: "Finds technical and soft skills and groups them by area." },
-  { icon: Lightbulb, title: "Improvement tips", text: "Prioritised fixes and stronger rewrites of your weak bullet points." },
-  { icon: Map, title: "Career roadmap", text: "A week-by-week plan for missing skills, with progress tracking." },
+  { icon: Gauge, title: "A score out of 100", text: "One simple number that shows how strong your resume is, and why." },
+  { icon: BadgeCheck, title: "Can computers read it?", text: "Many companies use software to read resumes first. We check that yours can be read." },
+  { icon: Target, title: "Skills the job needs", text: "Pick a job and see which skills you already have and which are missing." },
+  { icon: Lightbulb, title: "Better sentences", text: "We point out weak lines like \"worked on\" and show you a stronger way to write them." },
+  { icon: Map, title: "A plan to learn", text: "A week-by-week plan to learn the missing skills. Tick items off as you go." },
+  { icon: Download, title: "Download as PDF", text: "Make your resume here and save it as a clean PDF, ready to send." },
+];
+
+const FAQ = [
+  ["Is it really free?", "Yes. Every tool on this site is free. There is no sign-up and no hidden payment."],
+  ["Is my resume safe?", "Yes. Your resume is read on your own phone or computer. It is never uploaded to any server, and we cannot see it."],
+  ["Does it work on my phone?", "Yes. You can make and check your resume on any phone, tablet or computer with a modern browser."],
+  ["What is an ATS?", "ATS means Applicant Tracking System. It is software many companies use to read resumes before a person does. If the software can't read your resume, it may never reach the hiring team."],
+  ["What files can I check?", "PDF, Word (DOCX) or plain text files, up to 5 MB. Scanned photos of a resume can't be read, so use the original file."],
+  ["Will a high score get me the job?", "A score is a helpful guide, not a promise. It shows you what to fix so your resume makes a better first impression."],
 ];
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <span className="blob blob-1" aria-hidden="true" />
-        <span className="blob blob-2" aria-hidden="true" />
-        <div className="container">
-          <div className="hero-grid">
-            <div>
-              <span className="pill-badge"><b>NEW</b> Build a resume from scratch, then score it</span>
-              <h1>
-                Build, check and <span className="grad-text">level up</span> your resume.
-              </h1>
-              <p className="lead">
-                Create an ATS-friendly resume in minutes, or upload the one you have. Get an explainable score,
-                skill-gap analysis, job matching and a learning roadmap.
-              </p>
-              <div className="hero-actions">
-                <Link to="/analyze" className="btn btn-primary btn-lg">Check my resume <ArrowRight size={18} /></Link>
-                <Link to="/builder" className="btn btn-ghost btn-lg"><PenLine size={18} /> Build a resume</Link>
-              </div>
-              <p className="privacy-note"><Lock size={14} /> Private by design: nothing is uploaded to a server.</p>
+        <div className="container hero-grid">
+          <div>
+            <div className="hero-tags">
+              <span className="tag"><IndianRupee size={14} /> 100% free</span>
+              <span className="tag"><Lock size={14} /> No sign-up</span>
+              <span className="tag"><Smartphone size={14} /> Works on phone</span>
             </div>
-
-            <div className="hero-visual">
-              <div className="hero-card card" aria-label="Example report preview">
-                <div className="hero-card-top">
-                  <ScoreRing score={72} size={116} label="score" />
-                  <div>
-                    <p className="muted small">Example report · Backend Developer</p>
-                    <p className="hero-match"><strong className="grad-text">63%</strong> skill match</p>
-                    <p className="muted small">5 of 8 required skills found</p>
-                  </div>
-                </div>
-                <div className="bar"><span className="bar-fill tone-grad" style={{ width: "63%" }} /></div>
-                <div className="chip-row">
-                  {["Python", "SQL", "REST APIs", "Git", "PostgreSQL"].map((s) => <span key={s} className="chip chip-good">{s}</span>)}
-                  {["FastAPI", "Docker", "JWT"].map((s) => <span key={s} className="chip chip-miss">{s}</span>)}
-                </div>
-                <div className="mini-tip">
-                  <Lightbulb size={16} />
-                  <span>Quantify your impact: add numbers such as users served or time saved.</span>
-                </div>
-              </div>
-              <span className="float-tag float-tag-1"><CheckCircle2 size={16} /> ATS friendly</span>
-              <span className="float-tag float-tag-2"><Sparkles size={16} /> 4-week roadmap ready</span>
+            <h1>A better resume.<br />A better <span className="hl">chance</span>.</h1>
+            <p className="lead">
+              Make a clean resume in minutes, or check the one you already have. We tell you exactly what to fix, in simple words.
+            </p>
+            <div className="hero-actions">
+              <Link to="/analyze" className="btn btn-primary btn-lg">Check my resume <ArrowRight size={18} /></Link>
+              <Link to="/builder" className="btn btn-ghost btn-lg"><Plus size={18} /> Make a new resume</Link>
             </div>
+            <p className="hero-note">
+              <Sparkles size={15} /> No resume with you? <Link to="/analyze?sample=1">Try it with a sample</Link>
+            </p>
           </div>
 
-          <div className="stats-strip">
-            <div><strong>{SKILLS.length}+</strong><span>skills recognised</span></div>
-            <div><strong>{ROLES.length}</strong><span>career role profiles</span></div>
-            <div><strong>8</strong><span>ATS checks</span></div>
-            <div><strong>0</strong><span>files uploaded to servers</span></div>
+          <div className="hero-visual">
+            <div className="hero-photo">
+              <img src={IMAGES.hero.src} alt={IMAGES.hero.alt} fetchPriority="high" />
+            </div>
+            <div className="card score-card" aria-label="Example result">
+              <div className="score-card-top">
+                <ScoreRing score={78} size={78} />
+                <div>
+                  <strong>Good resume</strong>
+                  <span className="muted small">Example result</span>
+                </div>
+              </div>
+              <ul>
+                <li><CheckCircle2 size={16} className="ok-i" /> Easy for computers to read</li>
+                <li><CheckCircle2 size={16} className="ok-i" /> 6 of 8 job skills found</li>
+                <li><AlertCircle size={16} className="fix-i" /> Add numbers to 2 points</li>
+              </ul>
+            </div>
+            <span className="stamp"><Timer size={16} /> Takes 2 minutes</span>
           </div>
         </div>
       </section>
 
+      <div className="trust-strip">
+        {[
+          [Lock, "Private", "Your file never leaves your device"],
+          [IndianRupee, "Free forever", "No payment, no account"],
+          [Smartphone, "Phone friendly", "Works on any phone or laptop"],
+          [CheckCircle2, "Clear advice", "Simple steps, no confusing words"],
+        ].map(([Icon, title, text]) => {
+          const I = Icon as typeof Lock;
+          return (
+            <div key={title as string}>
+              <I size={24} />
+              <div><strong>{title as string}</strong><span>{text as string}</span></div>
+            </div>
+          );
+        })}
+      </div>
+
       <section className="section">
         <div className="container">
-          <p className="eyebrow center-eyebrow" style={{ display: "flex", justifyContent: "center" }}>Features</p>
-          <h2 className="section-title">Everything you need for a job-ready resume</h2>
-          <p className="section-sub">Built for students and early-career job seekers who want clear, honest feedback.</p>
-          <div className="feature-grid">
-            {FEATURES.map(({ icon: Icon, title, text }) => (
-              <div className="card feature" key={title}>
-                <span className="feature-icon"><Icon size={20} /></span>
-                <h3>{title}</h3>
-                <p>{text}</p>
+          <div className="section-head">
+            <p className="eyebrow">Start here</p>
+            <h2 className="section-title">What would you like to do?</h2>
+          </div>
+          <div className="choice-grid">
+            <Link to="/analyze" className="card choice">
+              <div className="choice-img"><img src={IMAGES.check.src} alt={IMAGES.check.alt} loading="lazy" /></div>
+              <div className="choice-body">
+                <span className="choice-kicker">I already have a resume</span>
+                <h3>Check my resume</h3>
+                <p>Upload your PDF or Word file. Get a score and a short list of things to fix.</p>
+                <span className="go">Check now <ArrowRight size={18} /></span>
               </div>
-            ))}
+            </Link>
+            <Link to="/builder" className="card choice">
+              <div className="choice-img"><img src={IMAGES.make.src} alt={IMAGES.make.alt} loading="lazy" /></div>
+              <div className="choice-body">
+                <span className="choice-kicker">I need a resume</span>
+                <h3>Make a new resume</h3>
+                <p>Fill in a simple form. See your resume take shape, then download it as a PDF.</p>
+                <span className="go">Start making <ArrowRight size={18} /></span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
       <section className="section section-alt">
         <div className="container">
-          <h2 className="section-title">How it works</h2>
+          <div className="section-head">
+            <p className="eyebrow">How it works</p>
+            <h2 className="section-title">Three easy steps</h2>
+          </div>
           <div className="steps">
             {[
-              ["Build or upload", "Create a resume with the builder, or add a PDF, DOCX or TXT up to 5 MB."],
-              ["Choose a target", "Pick a role such as Frontend or Data Analyst, or paste a real job description."],
-              ["Improve and repeat", "Fix the top suggestions, learn missing skills, and re-check your score."],
+              ["Add your resume", "Upload your file, or make a new resume with our simple form."],
+              ["Pick the job you want", "Choose a job like Web Developer or Data Analyst, or paste a job post."],
+              ["Fix and check again", "Follow the tips, update your resume, and watch your score go up."],
             ].map(([t, d], i) => (
-              <div className="card step" key={t}>
-                <span className="step-num">0{i + 1}</span>
+              <div className="step" key={t}>
+                <span className="step-num">{i + 1}.</span>
                 <div>
                   <h3>{t}</h3>
                   <p>{d}</p>
@@ -115,17 +143,67 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <div className="cta-band">
-            <h2>Your next application starts here.</h2>
-            <p>Build a polished resume or check the one you have. It takes less than two minutes.</p>
-            <div className="actions">
-              <Link to="/builder" className="btn btn-white btn-lg"><PenLine size={18} /> Build my resume</Link>
-              <Link to="/analyze" className="btn btn-outline-white btn-lg">Analyze a resume <ArrowRight size={18} /></Link>
-            </div>
+          <div className="section-head">
+            <p className="eyebrow">What you get</p>
+            <h2 className="section-title">Clear help, not confusing reports</h2>
+            <p className="section-sub">Every tip tells you what is wrong and how to fix it.</p>
           </div>
-          <p className="disclaimer" style={{ marginTop: 18 }}>
-            <Briefcase size={13} style={{ verticalAlign: "-2px" }} /> Scores are explainable estimates based on defined checks, not hiring predictions.
-          </p>
+          <div className="feature-grid">
+            {FEATURES.map(({ icon: Icon, title, text }) => (
+              <div className="card feature" key={title}>
+                <span className="feature-icon"><Icon size={22} /></span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="container story">
+          <div className="story-photo"><img src={IMAGES.team.src} alt={IMAGES.team.alt} loading="lazy" /></div>
+          <div>
+            <p className="eyebrow">Made for first jobs</p>
+            <h2>Built for students, freshers and anyone looking for a job.</h2>
+            <p>You don't need to know any special terms. Just add your resume and follow the steps. It is that simple.</p>
+            <ul className="check-list">
+              <li><CheckCircle2 size={20} /> Works even if you have no work experience yet</li>
+              <li><CheckCircle2 size={20} /> Shows how to write your projects and skills well</li>
+              <li><CheckCircle2 size={20} /> Your reports are saved on your device so you can see your progress</li>
+            </ul>
+            <Link to="/builder" className="btn btn-primary btn-lg">Make my resume <ArrowRight size={18} /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="faq">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Questions</p>
+            <h2 className="section-title">Common questions</h2>
+          </div>
+          <div className="faq">
+            {FAQ.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q} <Plus size={20} /></summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container">
+        <div className="cta-band">
+          <h2>Your next job starts with your resume.</h2>
+          <p>It takes less than two minutes. Free, private and made to be simple.</p>
+          <div className="actions">
+            <Link to="/analyze" className="btn btn-white btn-lg">Check my resume <ArrowRight size={18} /></Link>
+            <Link to="/builder" className="btn btn-outline-white btn-lg"><Plus size={18} /> Make a new resume</Link>
+          </div>
         </div>
       </section>
     </>

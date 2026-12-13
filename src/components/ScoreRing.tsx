@@ -1,8 +1,4 @@
-export function scoreTone(score: number) {
-  if (score >= 75) return "good";
-  if (score >= 50) return "ok";
-  return "low";
-}
+import { scoreTone } from "../lib/score";
 
 export default function ScoreRing({ score, size = 140, label }: { score: number; size?: number; label?: string }) {
   const stroke = size * 0.09;

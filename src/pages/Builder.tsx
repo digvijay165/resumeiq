@@ -91,23 +91,25 @@ export default function Builder() {
     <div className="container page">
       <div className="report-head no-print">
         <div>
-          <p className="eyebrow"><Sparkles size={14} /> Resume Builder</p>
-          <h1 className="page-title">Build your resume</h1>
-          <p className="page-sub">Fill the sections, watch the preview update, then download it or check its score. Your draft saves automatically in this browser.</p>
+          <p className="eyebrow">Make resume</p>
+          <h1 className="page-title">Make your resume</h1>
+          <p className="page-sub">Fill in each part below. Your resume appears on the right as you type, and your work is saved on this device automatically.</p>
         </div>
       </div>
 
-      <div className="builder-toolbar no-print">
-        <div className="completion">
-          <span className="small muted">Complete</span>
-          <div className="bar"><span className="bar-fill tone-grad" style={{ width: `${done}%` }} /></div>
-          <strong className="small">{done}%</strong>
-        </div>
-        <div className="group">
-          <button className="btn btn-ghost btn-sm" onClick={loadExample}><Sparkles size={15} /> Load example</button>
-          <button className="btn btn-ghost btn-sm btn-danger" onClick={reset}><RotateCcw size={15} /> Clear</button>
-          <button className="btn btn-ghost btn-sm" onClick={() => window.print()}><Download size={15} /> Download PDF</button>
-          <button className="btn btn-primary btn-sm" onClick={analyze}><Gauge size={15} /> Check my score</button>
+      <div className="sticky-bar no-print">
+        <div className="builder-toolbar">
+          <div className="completion">
+            <span className="small muted">Done</span>
+            <div className="bar"><span className="bar-fill tone-brand" style={{ width: `${done}%` }} /></div>
+            <strong className="small">{done}%</strong>
+          </div>
+          <div className="group">
+            <button className="btn btn-ghost btn-sm" onClick={loadExample}><Sparkles size={15} /> See an example</button>
+            <button className="btn btn-ghost btn-sm btn-danger" onClick={reset}><RotateCcw size={15} /> Start over</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => window.print()}><Download size={15} /> Download PDF</button>
+            <button className="btn btn-primary btn-sm" onClick={analyze}><Gauge size={15} /> Check my score</button>
+          </div>
         </div>
       </div>
 
@@ -232,7 +234,7 @@ export default function Builder() {
 
         <div className="builder-preview">
           <div className="builder-toolbar no-print" style={{ marginBottom: 12 }}>
-            <strong>Live preview</strong>
+            <strong>Your resume (live preview)</strong>
             <div className="tabs template-pick" role="tablist" style={{ margin: 0 }}>
               {(["classic", "modern"] as const).map((t) => (
                 <button key={t} role="tab" aria-selected={template === t} className={`tab ${template === t ? "active" : ""}`} onClick={() => setTemplate(t)}>

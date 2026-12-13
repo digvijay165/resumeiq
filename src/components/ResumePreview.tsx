@@ -20,7 +20,7 @@ export default function ResumePreview({ data: d, template }: { data: ResumeData;
         )}
       </header>
 
-      {isEmpty && <p className="rp-empty rp-section">Start filling the form and your resume will appear here.</p>}
+      {isEmpty && <p className="rp-empty rp-section">Start filling in the form and your resume will appear here.</p>}
 
       {d.summary.trim() && (
         <section className="rp-section">

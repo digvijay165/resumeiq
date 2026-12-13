@@ -1,21 +1,29 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, FileText, Trash2 } from "lucide-react";
+import { ArrowRight, PenLine, Trash2 } from "lucide-react";
 import { clearReports, listReports } from "../lib/storage";
-import { scoreTone } from "../components/ScoreRing";
+import { scoreTone } from "../lib/score";
+import { IMAGES } from "../lib/images";
 
 export default function Dashboard() {
   const [reports, setReports] = useState(listReports);
 
   if (!reports.length) {
     return (
-      <div className="container page narrow center">
-        <h1 className="page-title">Your dashboard</h1>
+      <div className="container page narrow">
+        <p className="eyebrow">My reports</p>
+        <h1 className="page-title">My reports</h1>
+        <p className="page-sub">Every time you check a resume, the result is saved here on your device.</p>
         <div className="card empty">
-          <span className="drop-icon"><FileText size={30} /></span>
-          <h2>No analyses yet</h2>
-          <p className="muted">Reports you create are saved in this browser so you can track how your resume improves.</p>
-          <Link to="/analyze" className="btn btn-primary">Analyze your first resume <ArrowRight size={16} /></Link>
+          <div className="empty-img"><img src={IMAGES.success.src} alt={IMAGES.success.alt} loading="lazy" /></div>
+          <div className="empty-body">
+            <h2>No reports yet</h2>
+            <p className="muted">Check your resume once, and you'll be able to come back here to see how it improves over time.</p>
+            <div className="actions">
+              <Link to="/analyze" className="btn btn-primary">Check my resume <ArrowRight size={16} /></Link>
+              <Link to="/builder" className="btn btn-ghost"><PenLine size={16} /> Make a new resume</Link>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -25,18 +33,16 @@ export default function Dashboard() {
   const best = Math.max(...reports.map((r) => r.total));
   const matches = reports.filter((r) => r.match);
   const bestMatch = matches.length ? Math.max(...matches.map((r) => r.match!.score)) : null;
-  const uniqueSkills = new Set(reports.flatMap((r) => r.skills)).size;
 
   const stats = [
-    { label: "Resumes analyzed", value: reports.length },
-    { label: "Average score", value: avg },
+    { label: "Resumes checked", value: reports.length },
     { label: "Best score", value: best },
+    { label: "Average score", value: avg },
     { label: "Best job match", value: bestMatch === null ? "–" : `${bestMatch}%` },
-    { label: "Unique skills found", value: uniqueSkills },
   ];
 
   function clearAll() {
-    if (!confirm("Delete all saved reports from this browser? This can't be undone.")) return;
+    if (!confirm("Delete all saved reports from this device? This can't be undone.")) return;
     clearReports();
     setReports([]);
   }
@@ -45,12 +51,13 @@ export default function Dashboard() {
     <div className="container page">
       <div className="report-head">
         <div>
-          <h1 className="page-title">Your dashboard</h1>
-          <p className="page-sub">Saved locally in this browser.</p>
+          <p className="eyebrow">My reports</p>
+          <h1 className="page-title">My reports</h1>
+          <p className="page-sub">Saved only on this device. Tap a report to open it.</p>
         </div>
         <div className="report-actions">
-          <Link to="/analyze" className="btn btn-primary">New analysis</Link>
-          <button className="btn btn-ghost btn-danger" onClick={clearAll}><Trash2 size={16} /> Clear all</button>
+          <Link to="/analyze" className="btn btn-primary">Check a resume <ArrowRight size={16} /></Link>
+          <button className="btn btn-ghost btn-danger" onClick={clearAll}><Trash2 size={16} /> Delete all</button>
         </div>
       </div>
 
@@ -64,16 +71,16 @@ export default function Dashboard() {
       </div>
 
       <section className="card block">
-        <h2 className="block-title">Reports</h2>
+        <h2 className="block-title">All reports</h2>
         <ul className="report-list">
           {reports.map((r) => (
             <li key={r.id}>
               <Link to={`/report/${r.id}`} className="report-row">
-                <span className={`score-pill tone-${scoreTone(r.total)}`}>{r.total}</span>
+                <span className={`score-pill tone-${scoreTone(r.total)}`} aria-label={`Score ${r.total}`}>{r.total}</span>
                 <div className="report-row-main">
                   <strong>{r.candidateName ?? r.fileName}</strong>
                   <span className="muted small">
-                    {r.match ? `${r.match.title} · ${r.match.score}% match` : "General review"} · {new Date(r.createdAt).toLocaleDateString()}
+                    {r.match ? `${r.match.title} · ${r.match.score}% match` : "General check"} · {new Date(r.createdAt).toLocaleDateString()}
                   </span>
                 </div>
                 <ArrowRight size={18} className="muted" />
